@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Nikkie Fontanilla · General Virtual Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0f1f3d;--navy-mid:#1a3260;--navy-light:#2b4a8a;
+  --beige:#f2ede4;--beige-mid:#e8e0d0;--beige-dark:#c8bfaa;
+  --warm-white:#faf8f5;--white:#ffffff;
+  --ink:#0f1f3d;--muted:#6e7a8a;--border:#ddd8ce;
+  --accent:#b8925a;--accent-light:#e8d4b4;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--warm-white);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:var(--navy);padding:0 5rem;}
+.nav-inner{display:flex;justify-content:space-between;align-items:center;height:66px;border-bottom:1px solid rgba(255,255,255,.07);}
+.nav-logo{font-family:'Libre Baskerville',serif;font-size:1.1rem;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:.02em;}
+.nav-logo span{color:var(--accent);}
+nav ul{list-style:none;display:flex;gap:0;align-items:center;}
+nav ul a{display:block;padding:.45rem 1.3rem;text-decoration:none;font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);transition:color .2s;}
+nav ul a:hover{color:var(--white);}
+.nav-cta-li a{background:var(--accent);color:var(--white)!important;border-radius:3px;margin-left:.75rem;font-weight:600!important;}
+.nav-cta-li a:hover{background:#a07840!important;}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:55% 45%;background:var(--navy);padding-top:66px;overflow:hidden;position:relative;}
+.hero-geo{position:absolute;right:0;top:0;bottom:0;width:46%;background:var(--beige);clip-path:polygon(9% 0,100% 0,100% 100%,0% 100%);z-index:0;}
+.hero-left{padding:5.5rem 4rem 5rem 5rem;position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;}
+.eyebrow{display:flex;align-items:center;gap:.55rem;margin-bottom:2rem;}
+.ldot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.eyebrow-text{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.38);}
+h1.hero-h{font-family:'Libre Baskerville',serif;font-size:3.5rem;line-height:1.1;font-weight:700;color:var(--white);margin-bottom:.85rem;}
+h1.hero-h em{font-style:italic;color:var(--accent);}
+.hero-byline{font-family:'Libre Baskerville',serif;font-size:1rem;font-style:italic;color:rgba(255,255,255,.35);margin-bottom:1.75rem;letter-spacing:.04em;}
+.hero-p{font-size:.94rem;line-height:1.9;color:rgba(255,255,255,.55);max-width:420px;margin-bottom:2.75rem;font-weight:300;}
+.hero-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:3.5rem;}
+.btn-primary{background:var(--accent);color:var(--white);padding:.82rem 1.9rem;border-radius:3px;text-decoration:none;font-weight:600;font-size:.83rem;letter-spacing:.04em;transition:all .2s;border:none;display:inline-block;}
+.btn-primary:hover{background:#a07840;transform:translateY(-1px);}
+.btn-outline{background:transparent;color:rgba(255,255,255,.75);padding:.82rem 1.9rem;border-radius:3px;text-decoration:none;font-weight:500;font-size:.83rem;border:1px solid rgba(255,255,255,.18);transition:all .2s;display:inline-block;}
+.btn-outline:hover{border-color:rgba(255,255,255,.45);color:var(--white);}
+.hero-stats{display:flex;gap:3rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.09);}
+.sn{font-family:'Libre Baskerville',serif;font-size:2.1rem;font-weight:700;color:var(--accent);display:block;line-height:1;}
+.sl{font-size:.67rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-top:.3rem;}
+.hero-right{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:5.5rem 3rem 5rem 5rem;gap:1.1rem;}
+.profile-card{width:100%;background:var(--white);border-radius:5px;overflow:hidden;box-shadow:0 8px 40px rgba(15,31,61,.12);}
+.pc-top{background:var(--navy-mid);height:72px;position:relative;}
+.pc-initials{position:absolute;bottom:-22px;left:1.25rem;width:52px;height:52px;background:var(--accent);border-radius:50%;border:3px solid var(--white);display:flex;align-items:center;justify-content:center;font-family:'Libre Baskerville',serif;font-weight:700;font-size:1rem;color:var(--white);z-index:2;}
+.pc-body{padding:2.25rem 1.4rem 1.4rem;}
+.pc-name{font-family:'Libre Baskerville',serif;font-size:1rem;font-weight:700;color:var(--navy);margin-bottom:.15rem;}
+.pc-role{font-size:.76rem;color:var(--muted);letter-spacing:.03em;margin-bottom:.9rem;}
+.pc-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.1rem;}
+.ptag{background:var(--beige);color:var(--navy);font-size:.67rem;font-weight:600;padding:.22rem .58rem;border-radius:2px;letter-spacing:.03em;}
+.avail-badge{display:flex;align-items:center;gap:.45rem;background:rgba(74,222,128,.07);border:1px solid rgba(74,222,128,.22);border-radius:3px;padding:.35rem .7rem;font-size:.72rem;font-weight:600;color:#166534;}
+.info-card{width:100%;background:var(--white);border-radius:5px;border:1px solid var(--border);padding:1.15rem 1.4rem;box-shadow:0 2px 12px rgba(15,31,61,.05);}
+.ic-label{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;}
+.ic-row{display:flex;justify-content:space-between;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.8rem;}
+.ic-row:last-child{border-bottom:none;padding-bottom:0;}
+.ic-k{color:var(--muted);font-weight:300;}
+.ic-v{font-weight:600;color:var(--navy);}
+
+/* SECTION COMMONS */
+.sec-label{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.55rem;}
+.sec-title{font-family:'Libre Baskerville',serif;font-size:2.1rem;line-height:1.25;font-weight:700;color:var(--navy);margin-bottom:1.1rem;}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:5rem;padding:6rem 5rem;background:var(--warm-white);align-items:start;}
+.about-p{font-size:.9rem;line-height:1.95;color:#4a5568;margin-bottom:.85rem;font-weight:300;}
+.about-p strong{color:var(--navy);font-weight:600;}
+.avi-panel{background:var(--navy);border-radius:5px;padding:2.4rem;position:relative;overflow:hidden;}
+.avi-panel::before{content:'7';position:absolute;right:-10px;top:-20px;font-family:'Libre Baskerville',serif;font-size:9rem;font-weight:700;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;}
+.avi-sub{font-size:.7rem;color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.8rem;}
+.avi-panel h3{font-family:'Libre Baskerville',serif;font-size:1.25rem;font-weight:700;color:var(--white);margin-bottom:1rem;}
+.avi-panel p{font-size:.85rem;line-height:1.85;color:rgba(255,255,255,.52);margin-bottom:1.4rem;font-weight:300;}
+.trait-list{display:flex;flex-direction:column;gap:.55rem;}
+.trait{display:flex;align-items:center;gap:.7rem;font-size:.8rem;color:rgba(255,255,255,.7);}
+.tline{width:18px;height:1px;background:var(--accent);flex-shrink:0;}
+
+/* WHY */
+.why{padding:5rem 5rem;background:var(--beige);}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;margin-top:2.75rem;}
+.wc{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:1.9rem 1.65rem;transition:all .3s;position:relative;}
+.wc::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--navy);transform:scaleX(0);transform-origin:left;transition:transform .3s;border-radius:0 0 5px 5px;}
+.wc:hover{box-shadow:0 8px 28px rgba(15,31,61,.09);transform:translateY(-3px);}
+.wc:hover::after{transform:scaleX(1);}
+.wc-num{font-family:'Libre Baskerville',serif;font-size:1.9rem;font-weight:700;color:var(--beige-mid);margin-bottom:.85rem;line-height:1;}
+.wc h3{font-family:'Libre Baskerville',serif;font-size:.97rem;font-weight:700;color:var(--navy);margin-bottom:.55rem;}
+.wc p{font-size:.8rem;line-height:1.8;color:var(--muted);font-weight:300;}
+
+/* SERVICES */
+.services{padding:6rem 5rem;background:var(--warm-white);}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.15rem;margin-top:2.75rem;}
+.svc{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:1.9rem;transition:all .25s;}
+.svc:hover{border-color:var(--navy-mid);box-shadow:0 6px 24px rgba(15,31,61,.07);}
+.svc-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;}
+.svc-n{font-family:'Libre Baskerville',serif;font-size:1.4rem;font-weight:700;color:var(--beige-mid);line-height:1;}
+.svc-ico{width:32px;height:32px;background:var(--beige);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+.svc h3{font-family:'Libre Baskerville',serif;font-size:.97rem;font-weight:700;color:var(--navy);margin-bottom:.55rem;}
+.svc p{font-size:.8rem;line-height:1.8;color:var(--muted);margin-bottom:.9rem;font-weight:300;}
+.svc-tasks{display:flex;flex-direction:column;gap:.28rem;margin-bottom:.9rem;}
+.svc-t{font-size:.76rem;color:#374151;display:flex;align-items:flex-start;gap:.45rem;line-height:1.5;}
+.sdot{width:3px;height:3px;background:var(--accent);border-radius:50%;flex-shrink:0;margin-top:.55rem;}
+.svc-tools{display:flex;flex-wrap:wrap;gap:.28rem;padding-top:.8rem;border-top:1px solid var(--border);}
+.stool{font-size:.66rem;font-weight:600;color:var(--navy-light);background:var(--beige);padding:.18rem .5rem;border-radius:2px;}
+.svc-wide{grid-column:span 2;}
+
+/* PROCESS */
+.process{padding:5rem 5rem;background:var(--navy);}
+.process .sec-label{color:rgba(184,146,90,.75);}
+.process .sec-title{color:var(--white);}
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.25rem;border:1px solid rgba(255,255,255,.07);border-radius:5px;overflow:hidden;}
+.proc-step{padding:2.25rem 1.85rem;border-right:1px solid rgba(255,255,255,.07);transition:background .3s;}
+.proc-step:last-child{border-right:none;}
+.proc-step:hover{background:rgba(255,255,255,.025);}
+.proc-n{font-family:'Libre Baskerville',serif;font-size:2.3rem;font-weight:700;color:rgba(255,255,255,.06);margin-bottom:1.25rem;line-height:1;}
+.proc-acc{width:20px;height:2px;background:var(--accent);margin-bottom:.9rem;}
+.proc-step h4{font-size:.87rem;font-weight:600;color:var(--white);margin-bottom:.5rem;}
+.proc-step p{font-size:.78rem;line-height:1.8;color:rgba(255,255,255,.38);font-weight:300;}
+
+/* PROJECTS */
+.projects{padding:6rem 5rem;background:var(--beige);}
+.proj-tabs{display:flex;border-bottom:1px solid var(--border);margin-top:2.75rem;margin-bottom:2.75rem;gap:0;flex-wrap:wrap;}
+.ptab{padding:.7rem 1.5rem;font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;}
+.ptab.active{color:var(--navy);border-bottom-color:var(--navy);}
+.ptab:hover{color:var(--navy);}
+.proj-panel{display:none;}
+.proj-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:2.25rem;align-items:start;}
+
+/* mockup chrome */
+.mockup{background:var(--white);border-radius:7px;border:1px solid var(--border);overflow:hidden;box-shadow:0 4px 20px rgba(15,31,61,.07);}
+.mbar{height:34px;background:var(--navy);display:flex;align-items:center;padding:0 .9rem;gap:.35rem;}
+.mdot{width:7px;height:7px;border-radius:50%;}
+.mdot.r{background:#ff5f57;}.mdot.y{background:#febc2e;}.mdot.g{background:#28c840;}
+.mtitle{font-size:.64rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.35);margin:0 auto;}
+.mbody{padding:1.15rem;}
+
+/* Gmail */
+.g-row{display:flex;align-items:flex-start;gap:.65rem;padding:.5rem .65rem;background:#f6f8fc;border-radius:3px;margin-bottom:.35rem;border-left:3px solid #ccc;}
+.g-row.urgent{border-left-color:#c5221f;}
+.g-row.client{border-left-color:#1a73e8;}
+.g-row.follow{border-left-color:#137333;}
+.g-row.receipt{border-left-color:#b45309;}
+.g-av{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.56rem;font-weight:700;color:var(--white);flex-shrink:0;}
+.g-info{flex:1;}
+.g-from{font-size:.67rem;font-weight:700;color:#202124;}
+.g-sub{font-size:.62rem;color:#5f6368;}
+.g-lbl{display:inline-block;font-size:.57rem;font-weight:700;padding:.1rem .3rem;border-radius:2px;margin-top:.15rem;}
+.lbl-u{background:#fce8e6;color:#c5221f;}
+.lbl-c{background:#e8f0fe;color:#1a73e8;}
+.lbl-f{background:#e6f4ea;color:#137333;}
+.lbl-r{background:#fef7e0;color:#b45309;}
+.g-time{font-size:.58rem;color:#5f6368;white-space:nowrap;flex-shrink:0;}
+
+/* Calendar */
+.cal-hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:.65rem;border-bottom:1px solid var(--border);margin-bottom:.55rem;}
+.cal-m{font-size:.76rem;font-weight:700;color:var(--navy);}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cdh{font-size:.56rem;font-weight:700;text-align:center;color:var(--muted);padding:.2rem 0;text-transform:uppercase;letter-spacing:.04em;}
+.cd{min-height:30px;border-radius:2px;padding:.18rem .2rem;}
+.cd.num .dn{font-size:.58rem;font-weight:600;color:var(--muted);}
+.cd.ev{background:rgba(26,50,96,.05);}
+.dn{font-size:.58rem;font-weight:600;color:var(--navy);}
+.ce{font-size:.51rem;padding:.08rem .22rem;border-radius:2px;margin-top:.12rem;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ev-b{background:#1a73e8;color:#fff;}
+.ev-g{background:#0f9d58;color:#fff;}
+.ev-y{background:#f9ab00;color:#000;}
+.ev-r{background:#d93025;color:#fff;}
+.cal-legend{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.6rem;}
+.cleg{display:flex;align-items:center;gap:.28rem;font-size:.58rem;color:var(--muted);}
+.cleg-dot{width:7px;height:7px;border-radius:50%;}
+
+/* HubSpot */
+.hub-r{display:flex;align-items:center;gap:.6rem;padding:.5rem .65rem;border-radius:3px;margin-bottom:.3rem;background:#f7f8fa;border:1px solid #eee;}
+.hub-st{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.s-new{background:#1a73e8;}.s-con{background:#0f9d58;}.s-fol{background:#f9ab00;}.s-cls{background:#d93025;}
+.hub-n{font-size:.68rem;font-weight:700;color:#1a1a1a;}
+.hub-co{font-size:.61rem;color:#666;}
+.hub-s{font-size:.58rem;font-weight:700;padding:.13rem .38rem;border-radius:2px;}
+
+/* File tree */
+.ft{font-size:.7rem;line-height:2.1;}
+.ff{color:var(--navy);font-weight:700;display:flex;align-items:center;gap:.38rem;}
+.fsub{padding-left:1.3rem;color:var(--muted);}
+.fi{display:flex;align-items:center;gap:.3rem;color:#374151;font-weight:400;}
+.fic{font-size:.66rem;}
+
+/* Trello */
+.tl-w{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;}
+.tl-col{background:#f4f5f7;border-radius:3px;padding:.45rem;}
+.tl-ch{font-size:.58rem;font-weight:700;color:#5e6c84;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.35rem;}
+.tl-c{background:var(--white);border-radius:2px;padding:.38rem .45rem;margin-bottom:.28rem;font-size:.61rem;color:#172b4d;font-weight:500;border:1px solid #e4e6ea;}
+.tl-tag{display:block;height:3px;border-radius:2px;width:22px;margin-bottom:.18rem;}
+.tg-g{background:#57d9a3;}.tg-b{background:#0052cc;}.tg-o{background:#ff8b00;}.tg-r{background:#ff5630;}
+
+/* Travel */
+.tv-r{display:flex;align-items:center;gap:.65rem;padding:.5rem .65rem;background:#f8f9fa;border-radius:3px;margin-bottom:.3rem;border-left:3px solid var(--navy);}
+.tv-r.hotel{border-left-color:var(--accent);}
+.tv-r.car{border-left-color:#0f9d58;}
+.tv-ico{font-size:.8rem;flex-shrink:0;}
+.tv-mn{font-size:.68rem;font-weight:700;color:var(--navy);}
+.tv-sb{font-size:.6rem;color:var(--muted);}
+.tv-t{font-size:.62rem;font-weight:600;color:var(--navy-light);white-space:nowrap;}
+
+/* Project detail */
+.pd{display:flex;flex-direction:column;gap:1.35rem;}
+.pcat{font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.35rem;}
+.ptit{font-family:'Libre Baskerville',serif;font-size:1.25rem;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:.45rem;}
+.pdesc{font-size:.82rem;line-height:1.85;color:var(--muted);font-weight:300;}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;}
+.bab{border-radius:4px;padding:.9rem;}
+.bab.bef{background:#fff5f5;border:1px solid #fed7d7;}
+.bab.aft{background:#f0fff4;border:1px solid #c6f6d5;}
+.ba-lbl{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem;}
+.bab.bef .ba-lbl{color:#c53030;}.bab.aft .ba-lbl{color:#276749;}
+.ba-it{font-size:.72rem;line-height:1.7;color:#2d3748;display:flex;align-items:flex-start;gap:.38rem;}
+.ba-b{width:3px;height:3px;border-radius:50%;flex-shrink:0;margin-top:.52rem;}
+.bab.bef .ba-b{background:#fc8181;}.bab.aft .ba-b{background:#68d391;}
+.wf-box{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1rem 1.15rem;}
+.wf-lbl{font-size:.61rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.75rem;}
+.wf-s{display:flex;flex-direction:column;gap:.45rem;}
+.wf-r{display:flex;align-items:flex-start;gap:.6rem;}
+.wf-n{width:18px;height:18px;border-radius:50%;background:var(--navy);color:var(--white);font-size:.57rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.05rem;}
+.wf-t{font-size:.75rem;color:#374151;line-height:1.6;font-weight:300;}
+.res-box{background:var(--navy);border-radius:4px;padding:.9rem 1.1rem;display:flex;align-items:center;gap:.9rem;}
+.res-ico{font-size:1.2rem;flex-shrink:0;}
+.res-lbl{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.15rem;}
+.res-t{font-size:.84rem;font-weight:600;color:var(--white);}
+
+/* TOOLS */
+.tools-s{padding:5.5rem 5rem;background:var(--warm-white);}
+.tools-layout{display:grid;grid-template-columns:260px 1fr;gap:3.5rem;margin-top:2.75rem;align-items:start;}
+.tnav{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:5px;overflow:hidden;}
+.tni{padding:.85rem 1.15rem;font-size:.78rem;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:1px solid var(--border);transition:all .2s;display:flex;justify-content:space-between;align-items:center;background:var(--white);}
+.tni:last-child{border-bottom:none;}
+.tni:hover{background:var(--beige);color:var(--navy);}
+.tni.active{background:var(--navy);color:var(--white);}
+.tni .arr{font-size:.65rem;}
+.tni.active .arr{color:var(--accent);}
+.tpanel{display:none;animation:fi .22s ease;}
+.tpanel.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:none;}}
+.tptit{font-family:'Libre Baskerville',serif;font-size:1.3rem;font-weight:700;color:var(--navy);margin-bottom:.4rem;}
+.tpdesc{font-size:.82rem;color:var(--muted);margin-bottom:1.35rem;line-height:1.7;font-weight:300;}
+.tc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;}
+.tc{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1rem 1.1rem;transition:all .2s;}
+.tc:hover{border-color:var(--navy);box-shadow:0 3px 14px rgba(15,31,61,.07);}
+.tc-name{font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:.22rem;}
+.tc-use{font-size:.72rem;color:var(--muted);line-height:1.5;font-weight:300;}
+
+/* TESTIMONIALS */
+.testi{padding:5.5rem 5rem;background:var(--beige);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.75rem;}
+.tcard{background:var(--white);border:1px solid var(--border);border-radius:5px;padding:1.9rem;transition:all .3s;}
+.tcard:hover{box-shadow:0 6px 24px rgba(15,31,61,.07);transform:translateY(-2px);}
+.tstars{color:var(--accent);font-size:.8rem;letter-spacing:.1em;margin-bottom:.85rem;}
+.tquote{font-family:'Libre Baskerville',serif;font-size:.92rem;font-style:italic;color:var(--navy);line-height:1.85;margin-bottom:1.35rem;}
+.tdivider{height:1px;background:var(--border);margin-bottom:1.1rem;}
+.tauthor{display:flex;align-items:center;gap:.75rem;}
+.tav{width:38px;height:38px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.76rem;color:var(--white);font-family:'Libre Baskerville',serif;flex-shrink:0;}
+.tname{font-size:.82rem;font-weight:700;color:var(--navy);}
+.trole{font-size:.72rem;color:var(--muted);font-weight:300;}
+
+/* CTA */
+.cta{padding:7rem 5rem;background:var(--navy);position:relative;overflow:hidden;}
+.cta-bg{position:absolute;right:-2rem;top:50%;transform:translateY(-50%);font-family:'Libre Baskerville',serif;font-size:13rem;font-weight:700;color:rgba(255,255,255,.018);line-height:1;pointer-events:none;white-space:nowrap;}
+.cta-inner{position:relative;z-index:1;max-width:640px;}
+.cta .sec-label{color:rgba(184,146,90,.65);}
+.cta h2{font-family:'Libre Baskerville',serif;font-size:2.85rem;font-weight:700;color:var(--white);line-height:1.2;margin-bottom:.9rem;}
+.cta h2 em{font-style:italic;color:var(--accent);}
+.cta p{font-size:.9rem;line-height:1.9;color:rgba(255,255,255,.48);max-width:460px;margin-bottom:2.25rem;font-weight:300;}
+.cta-btns{display:flex;gap:.85rem;flex-wrap:wrap;margin-bottom:2.25rem;}
+.cta-meta{display:flex;gap:2.25rem;flex-wrap:wrap;}
+.cmi{font-size:.77rem;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:.4rem;}
+.cmi span{color:rgba(255,255,255,.6);font-weight:500;}
+
+/* FOOTER */
+footer{background:#090f1e;padding:1.85rem 5rem;display:flex;justify-content:space-between;align-items:center;}
+.flogo{font-family:'Libre Baskerville',serif;font-size:.95rem;font-weight:700;color:rgba(255,255,255,.5);}
+.flogo b{color:var(--accent);}
+.flinks{display:flex;gap:1.75rem;}
+.flinks a{font-size:.72rem;color:rgba(255,255,255,.28);text-decoration:none;letter-spacing:.06em;text-transform:uppercase;transition:color .2s;}
+.flinks a:hover{color:var(--accent);}
+footer p{font-size:.72rem;color:rgba(255,255,255,.22);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.up{opacity:1;transform:none;}
+.d1{transition-delay:.07s;}.d2{transition-delay:.14s;}.d3{transition-delay:.21s;}.d4{transition-delay:.28s;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Nikkie<span>.VA</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Work</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li class="nav-cta-li"><a href="#cta">Hire Me</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-geo"></div>
+  <div class="hero-left">
+    <div class="eyebrow"><span class="ldot"></span><span class="eyebrow-text">Available for New Clients · Full-time & Part-time</span></div>
+    <h1 class="hero-h">General<br/>Virtual <em>Assistant</em><br/>You Can Trust</h1>
+    <p class="hero-byline">— Nikkie Fontanilla</p>
+    <p class="hero-p">With 7 years in the aviation industry, I bring a level of precision, calm, and professionalism to virtual assistance that most can't match. I manage what slows you down so you can focus on what moves you forward.</p>
+    <div class="hero-btns">
+      <a href="#cta" class="btn-primary">Book a Discovery Call</a>
+      <a href="#projects" class="btn-outline">View My Work</a>
+    </div>
+    <div class="hero-stats">
+      <div><span class="sn">7</span><span class="sl">Years in Aviation</span></div>
+      <div><span class="sn">8+</span><span class="sl">Core Services</span></div>
+      <div><span class="sn">24h</span><span class="sl">Response Time</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="pc-top"><span class="pc-initials">NF</span></div>
+      <div class="pc-body">
+        <div class="pc-name">Nikkie Fontanilla</div>
+        <div class="pc-role">General Virtual Assistant · Philippines</div>
+        <div class="pc-tags">
+          <span class="ptag">Email Management</span><span class="ptag">Project Management</span>
+          <span class="ptag">CRM & Lead Gen</span><span class="ptag">Travel Planning</span><span class="ptag">Admin Support</span>
+        </div>
+        <div class="avail-badge"><span class="ldot"></span> Open to new opportunities</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="ic-label">Professional Profile</div>
+      <div class="ic-row"><span class="ic-k">Background</span><span class="ic-v">Aviation — 7 Years</span></div>
+      <div class="ic-row"><span class="ic-k">Availability</span><span class="ic-v">Full-time / Part-time</span></div>
+      <div class="ic-row"><span class="ic-k">Timezones</span><span class="ic-v">Flexible (GMT+8)</span></div>
+      <div class="ic-row"><span class="ic-k">Language</span><span class="ic-v">English — Fluent</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="reveal">
+    <p class="sec-label">About Me</p>
+    <h2 class="sec-title">Precision Built in One of the World's Most Demanding Industries</h2>
+    <p class="about-p">Hi, I'm <strong>Nikkie Fontanilla</strong> — a General Virtual Assistant whose professional foundation was forged not behind a desk, but on the ground floor of the aviation industry.</p>
+    <p class="about-p">For <strong>7 years as a Ground Attendant</strong>, I coordinated fast-moving schedules, handled customer concerns under pressure, managed last-minute changes, and kept every operation running precisely on time. Every shift required clear communication, meticulous organization, and an unshakeable calm.</p>
+    <p class="about-p">I now bring that same standard into virtual assistance — helping entrepreneurs, executives, and business owners <strong>reclaim their time, organize their operations, and scale with confidence.</strong></p>
+    <p class="about-p">I believe great support is not just about completing tasks — it's about anticipating needs, maintaining clear communication, and showing up consistently as someone you can depend on.</p>
+  </div>
+  <div class="avi-panel reveal">
+    <div class="avi-sub">Professional Foundation</div>
+    <h3>7 Years in Aviation</h3>
+    <p>The aviation industry demands a standard that most professional environments never reach — real-time problem solving, zero-margin-for-error coordination, and composure when the stakes are highest. That environment shaped how I work today.</p>
+    <div class="trait-list">
+      <div class="trait"><span class="tline"></span>Calm and decisive under pressure</div>
+      <div class="trait"><span class="tline"></span>Systems-driven and detail-oriented</div>
+      <div class="trait"><span class="tline"></span>Clear and empathetic communicator</div>
+      <div class="trait"><span class="tline"></span>Proactive — never reactive</div>
+      <div class="trait"><span class="tline"></span>Reliability you can build your schedule around</div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <p class="sec-label reveal">My Edge</p>
+  <h2 class="sec-title reveal">Why Clients Choose Me</h2>
+  <div class="why-grid">
+    <div class="wc reveal d1"><div class="wc-num">01</div><h3>Organized & Reliable</h3><p>I build systems, not shortcuts. Everything I touch becomes easier to maintain, track, and hand back when needed.</p></div>
+    <div class="wc reveal d2"><div class="wc-num">02</div><h3>Calm Under Pressure</h3><p>Seven years of aviation trained me to stay composed and effective precisely when things get complicated or urgent.</p></div>
+    <div class="wc reveal d3"><div class="wc-num">03</div><h3>Clear Communication</h3><p>You'll always know what's happening. I communicate proactively, professionally, and with care for your clients.</p></div>
+    <div class="wc reveal d4"><div class="wc-num">04</div><h3>Detail-Oriented</h3><p>The small things are not small. I pay close attention to every instruction so results always meet your standard.</p></div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <p class="sec-label reveal">Services</p>
+  <h2 class="sec-title reveal">What I Do</h2>
+  <div class="svc-grid">
+    <div class="svc reveal d1">
+      <div class="svc-hd"><div class="svc-n">01</div><div class="svc-ico">📧</div></div>
+      <h3>Email Management</h3>
+      <p>Inbox chaos eliminated. I organize, prioritize, draft, and follow up so no important message is ever missed.</p>
+      <div class="svc-tasks"><div class="svc-t"><span class="sdot"></span>Organize inboxes with labels and folders</div><div class="svc-t"><span class="sdot"></span>Draft and send professional replies</div><div class="svc-t"><span class="sdot"></span>Follow up on pending messages</div><div class="svc-t"><span class="sdot"></span>Filter and prioritize urgent emails</div></div>
+      <div class="svc-tools"><span class="stool">Gmail</span><span class="stool">Outlook</span><span class="stool">Google Drive</span></div>
+    </div>
+    <div class="svc reveal d2">
+      <div class="svc-hd"><div class="svc-n">02</div><div class="svc-ico">📅</div></div>
+      <h3>Calendar & Scheduling</h3>
+      <p>No more conflicts or missed meetings. Your calendar structured, color-coded, and working for you.</p>
+      <div class="svc-tasks"><div class="svc-t"><span class="sdot"></span>Schedule meetings and appointments</div><div class="svc-t"><span class="sdot"></span>Manage multi-timezone calendars</div><div class="svc-t"><span class="sdot"></span>Set reminders and buffer time blocks</div><div class="svc-t"><span class="sdot"></span>Eliminate back-to-back conflicts</div></div>
+      <div class="svc-tools"><span class="stool">Google Calendar</span><span class="stool">Calendly</span><span class="stool">Zoom</span></div>
+    </div>
+    <div class="svc reveal d3">
+      <div class="svc-hd"><div class="svc-n">03</div><div class="svc-ico">✈️</div></div>
+      <h3>Travel Coordination</h3>
+      <p>Complete executive travel planning — flights, hotels, transfers, itineraries, and backup options handled.</p>
+      <div class="svc-tasks"><div class="svc-t"><span class="sdot"></span>Research and book flights and hotels</div><div class="svc-t"><span class="sdot"></span>Create detailed itineraries with budgets</div><div class="svc-t"><span class="sdot"></span>Arrange local transportation</div><div class="svc-t"><span class="sdot"></span>Prepare contingency travel plans</div></div>
+      <div class="svc-tools"><span class="stool">Google Sheets</span><span class="stool">Booking.com</span><span class="stool">Agoda</span></div>
+    </div>
+    <div class="svc reveal d1">
+      <div class="svc-hd"><div class="svc-n">04</div><div class="svc-ico">🗂️</div></div>
+      <h3>Administrative Support</h3>
+      <p>From data entry to file management — I handle background operations that keep your business running clean.</p>
+      <div class="svc-tasks"><div class="svc-t"><span class="sdot"></span>Data entry and internet research</div><div class="svc-t"><span class="sdot"></span>File organization by category and date</div><div class="svc-t"><span class="sdot"></span>Reports and spreadsheet management</div><div class="svc-t"><span class="sdot"></span>Document formatting and preparation</div></div>
+      <div class="svc-tools"><span class="stool">Google Sheets</span><span class="stool">Excel</span><span class="stool">Canva</span></div>
+    </div>
+    <div class="svc reveal d2">
+      <div class="svc-hd"><div class="svc-n">05</div><div class="svc-ico">📋</div></div>
+      <h3>Project Management</h3>
+      <p>Set up, tracked, and delivered. I coordinate tasks, deadlines, and teams so your projects land on time.</p>
+      <div class="svc-tasks"><div class="svc-t"><span class="sdot"></span>Organize tasks, milestones, and deadlines</div><div class="svc-t"><span class="sdot"></span>Track progress and flag blockers early</div><div class="svc-t"><span class="sdot"></span>Follow up with team members daily</div><div class="svc-t"><span class="sdot"></span>Build status dashboards and reports</div></div>
+      <div class="svc-tools"><span class="stool">Trello</span><span class="stool">Asana</span><span class="stool">Google Sheets</span></div>
+    </div>
+    <div class="svc reveal d3">
+      <div class="svc-hd"><div class="svc-n">06</div><div class="svc-ico">💬</div></div>
+      <h3>Customer Support</h3>
+      <p>Professional, empathetic responses that keep your clients satisfied and your reputation intact.</p>
+      <div class="svc-tasks"><div class="svc-t"><span class="sdot"></span>Handle customer inquiries promptly</div><div class="svc-t"><span class="sdot"></span>Manage concerns with empathy</div><div class="svc-t"><span class="sdot"></span>Provide timely follow-ups</div><div class="svc-t"><span class="sdot"></span>Keep customer records organized</div></div>
+      <div class="svc-tools"><span class="stool">Gmail</span><span class="stool">Slack</span><span class="stool">Zoom</span></div>
+    </div>
+    <div class="svc reveal d1">
+      <div class="svc-hd"><div class="svc-n">07</div><div class="svc-ico">🗃️</div></div>
+      <h3>File & Data Organization</h3>
+      <p>Scattered files become structured, searchable, and shareable — built to last and easy to navigate.</p>
+      <div class="svc-tasks"><div class="svc-t"><span class="sdot"></span>Create organized folder hierarchies</div><div class="svc-t"><span class="sdot"></span>Standardize file naming conventions</div><div class="svc-t"><span class="sdot"></span>Set access and sharing permissions</div><div class="svc-t"><span class="sdot"></span>Migrate and consolidate scattered files</div></div>
+      <div class="svc-tools"><span class="stool">Google Drive</span><span class="stool">Dropbox</span><span class="stool">OneDrive</span></div>
+    </div>
+    <div class="svc svc-wide reveal d2">
+      <div class="svc-hd"><div class="svc-n">08</div><div class="svc-ico">📊</div></div>
+      <h3>Lead Generation & CRM Management</h3>
+      <p>A healthy pipeline requires consistent, organized effort. I research leads, build databases, and manage your CRM so every prospect is tracked and no follow-up slips through.</p>
+      <div class="svc-tasks"><div class="svc-t"><span class="sdot"></span>Research and qualify leads by target market</div><div class="svc-t"><span class="sdot"></span>Build clean, organized lead spreadsheets</div><div class="svc-t"><span class="sdot"></span>Transfer and structure data in CRM</div><div class="svc-t"><span class="sdot"></span>Track lead status, follow-ups, and sales stages</div></div>
+      <div class="svc-tools"><span class="stool">HubSpot</span><span class="stool">Google Sheets</span><span class="stool">Excel</span><span class="stool">LinkedIn</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <p class="sec-label reveal">How I Work</p>
+  <h2 class="sec-title reveal">Four Steps to Seamless Support</h2>
+  <div class="proc-grid">
+    <div class="proc-step reveal d1"><div class="proc-n">01</div><div class="proc-acc"></div><h4>Discovery Call</h4><p>A free 30-minute call to understand your business, challenges, and the exact tasks you need handled.</p></div>
+    <div class="proc-step reveal d2"><div class="proc-n">02</div><div class="proc-acc"></div><h4>Custom Proposal</h4><p>A tailored scope of work with transparent pricing and a clear timeline — delivered within 24 hours.</p></div>
+    <div class="proc-step reveal d3"><div class="proc-n">03</div><div class="proc-acc"></div><h4>Smooth Onboarding</h4><p>Tools connected, access granted, workflows documented — I'm fully operational within 48 hours.</p></div>
+    <div class="proc-step reveal d4"><div class="proc-n">04</div><div class="proc-acc"></div><h4>Ongoing Partnership</h4><p>Weekly reports, proactive updates, and a continuous commitment to improving how we work together.</p></div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <p class="sec-label reveal">Sample Work</p>
+  <h2 class="sec-title reveal">Projects & Results</h2>
+  <p class="reveal" style="font-size:.87rem;color:var(--muted);font-weight:300;">Tool mockups · Before & After · Step-by-step workflows · Result highlights</p>
+
+  <div class="proj-tabs">
+    <button class="ptab active" onclick="showProj('email',this)">Email Management</button>
+    <button class="ptab" onclick="showProj('cal',this)">Calendar System</button>
+    <button class="ptab" onclick="showProj('crm',this)">CRM & Lead Gen</button>
+    <button class="ptab" onclick="showProj('files',this)">File Organization</button>
+    <button class="ptab" onclick="showProj('travel',this)">Travel Planning</button>
+    <button class="ptab" onclick="showProj('pm',this)">Project Management</button>
+  </div>
+
+  <!-- EMAIL -->
+  <div class="proj-panel active" id="proj-email">
+    <div>
+      <div class="mockup">
+        <div class="mbar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mtitle">Gmail — Organized Inbox</span></div>
+        <div class="mbody">
+          <div style="display:flex;gap:.4rem;margin-bottom:.65rem;flex-wrap:wrap;">
+            <span style="font-size:.62rem;font-weight:700;padding:.18rem .5rem;background:#e8f0fe;color:#1a73e8;border-radius:2px;">Inbox</span>
+            <span style="font-size:.62rem;padding:.18rem .5rem;background:#f1f3f4;color:#5f6368;border-radius:2px;">Sent</span>
+            <span style="font-size:.62rem;padding:.18rem .5rem;background:#f1f3f4;color:#5f6368;border-radius:2px;">Drafts</span>
+          </div>
+          <div class="g-row urgent"><div class="g-av" style="background:#c5221f;">AB</div><div class="g-info"><div class="g-from">Alex B. — Re: Proposal Revision</div><div class="g-sub">Please send the updated file by EOD…</div><span class="g-lbl lbl-u">Urgent</span></div><span class="g-time">9:04 AM</span></div>
+          <div class="g-row client"><div class="g-av" style="background:#1a73e8;">SC</div><div class="g-info"><div class="g-from">Sarah C. — Client Brief</div><div class="g-sub">I've attached the onboarding documents…</div><span class="g-lbl lbl-c">Client</span></div><span class="g-time">8:41 AM</span></div>
+          <div class="g-row follow"><div class="g-av" style="background:#137333;">MW</div><div class="g-info"><div class="g-from">Mike W. — Check in next week?</div><div class="g-sub">Would love to reconnect about the project…</div><span class="g-lbl lbl-f">Follow-up</span></div><span class="g-time">Tue</span></div>
+          <div class="g-row receipt"><div class="g-av" style="background:#b45309;">IN</div><div class="g-info"><div class="g-from">Invoice #0042 — Stripe</div><div class="g-sub">Your payment of $320.00 was received…</div><span class="g-lbl lbl-r">Receipt</span></div><span class="g-time">Mon</span></div>
+          <div style="text-align:center;margin-top:.65rem;font-size:.62rem;color:#b0b8c8;padding-top:.65rem;border-top:1px solid #eee;">0 unread · All organized by label</div>
+        </div>
+      </div>
+    </div>
+    <div class="pd">
+      <div><p class="pcat">Email Management</p><h3 class="ptit">Inbox Overhaul for a Busy Executive Coach</h3><p class="pdesc">A client came in with 472 unread emails, no folder structure, and chronic missed follow-ups. I built a complete inbox system from scratch.</p></div>
+      <div class="ba">
+        <div class="bab bef"><div class="ba-lbl">✕ Before</div><div class="ba-it"><span class="ba-b"></span>472 unread emails</div><div class="ba-it"><span class="ba-b"></span>No labels or folders</div><div class="ba-it"><span class="ba-b"></span>Missed follow-ups weekly</div><div class="ba-it"><span class="ba-b"></span>Hours lost searching</div></div>
+        <div class="bab aft"><div class="ba-lbl">✓ After</div><div class="ba-it"><span class="ba-b"></span>0 unread — zero inbox</div><div class="ba-it"><span class="ba-b"></span>6 smart label categories</div><div class="ba-it"><span class="ba-b"></span>Auto follow-up reminders</div><div class="ba-it"><span class="ba-b"></span>System runs itself daily</div></div>
+      </div>
+      <div class="wf-box"><div class="wf-lbl">Step-by-step Workflow</div><div class="wf-s">
+        <div class="wf-r"><span class="wf-n">1</span><span class="wf-t">Audited all 472 emails and categorized by type, urgency, and sender</span></div>
+        <div class="wf-r"><span class="wf-n">2</span><span class="wf-t">Created 6 label categories: Urgent, Client, Follow-up, Receipts, Read Later, Archive</span></div>
+        <div class="wf-r"><span class="wf-n">3</span><span class="wf-t">Set up auto-filters so all incoming mail is labeled correctly from day one</span></div>
+        <div class="wf-r"><span class="wf-n">4</span><span class="wf-t">Drafted 8 reply templates for the most common message types</span></div>
+        <div class="wf-r"><span class="wf-n">5</span><span class="wf-t">Cleared backlog to zero inbox and handed over a documented SOP</span></div>
+      </div></div>
+      <div class="res-box"><span class="res-ico">📬</span><div><div class="res-lbl">Result</div><div class="res-t">472 emails → 0 unread in under 2 weeks. Zero missed follow-ups since.</div></div></div>
+    </div>
+  </div>
+
+  <!-- CALENDAR -->
+  <div class="proj-panel" id="proj-cal">
+    <div>
+      <div class="mockup">
+        <div class="mbar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mtitle">Google Calendar — Multi-timezone</span></div>
+        <div class="mbody">
+          <div class="cal-hd"><span class="cal-m">June 2025</span><span style="font-size:.62rem;color:var(--muted);">Sydney · NZ · New York</span></div>
+          <div class="cg">
+            <div class="cdh">Mon</div><div class="cdh">Tue</div><div class="cdh">Wed</div><div class="cdh">Thu</div><div class="cdh">Fri</div><div class="cdh">Sat</div><div class="cdh">Sun</div>
+            <div class="cd num"><div class="dn">2</div></div>
+            <div class="cd ev"><div class="dn">3</div><div class="ce ev-b">Client Call</div></div>
+            <div class="cd ev"><div class="dn">4</div><div class="ce ev-g">Deep Work</div></div>
+            <div class="cd ev"><div class="dn">5</div><div class="ce ev-y">Team Sync</div></div>
+            <div class="cd num"><div class="dn">6</div></div>
+            <div class="cd num"><div class="dn">7</div></div>
+            <div class="cd num"><div class="dn">8</div></div>
+            <div class="cd ev"><div class="dn">9</div><div class="ce ev-r">Deadline</div></div>
+            <div class="cd ev"><div class="dn">10</div><div class="ce ev-b">Onboarding</div></div>
+            <div class="cd ev"><div class="dn">11</div><div class="ce ev-g">Deep Work</div></div>
+            <div class="cd ev"><div class="dn">12</div><div class="ce ev-y">Strategy</div></div>
+            <div class="cd num"><div class="dn">13</div></div>
+            <div class="cd num"><div class="dn">14</div></div>
+            <div class="cd ev"><div class="dn">16</div><div class="ce ev-b">Client Review</div></div>
+            <div class="cd ev"><div class="dn">17</div><div class="ce ev-g">Deep Work</div></div>
+            <div class="cd num"><div class="dn">18</div></div>
+            <div class="cd ev"><div class="dn">19</div><div class="ce ev-r">Report Due</div></div>
+            <div class="cd num"><div class="dn">20</div></div>
+          </div>
+          <div class="cal-legend"><div class="cleg"><span class="cleg-dot" style="background:#1a73e8;"></span>Client</div><div class="cleg"><span class="cleg-dot" style="background:#0f9d58;"></span>Deep Work</div><div class="cleg"><span class="cleg-dot" style="background:#f9ab00;"></span>Internal</div><div class="cleg"><span class="cleg-dot" style="background:#d93025;"></span>Deadlines</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="pd">
+      <div><p class="pcat">Calendar Management</p><h3 class="ptit">Scheduling System for a Multi-Timezone CEO</h3><p class="pdesc">A CEO managing teams across 3 countries had back-to-back meetings with no buffers, no structure, and constant scheduling conflicts. I rebuilt their entire calendar system.</p></div>
+      <div class="ba">
+        <div class="bab bef"><div class="ba-lbl">✕ Before</div><div class="ba-it"><span class="ba-b"></span>Back-to-back, no breathing room</div><div class="ba-it"><span class="ba-b"></span>No timezone distinction</div><div class="ba-it"><span class="ba-b"></span>Missed meetings regularly</div><div class="ba-it"><span class="ba-b"></span>No deep work blocks</div></div>
+        <div class="bab aft"><div class="ba-lbl">✓ After</div><div class="ba-it"><span class="ba-b"></span>Color-coded by meeting type</div><div class="ba-it"><span class="ba-b"></span>3 timezones integrated</div><div class="ba-it"><span class="ba-b"></span>Buffer time between every call</div><div class="ba-it"><span class="ba-b"></span>Weekly deep work blocks protected</div></div>
+      </div>
+      <div class="wf-box"><div class="wf-lbl">Step-by-step Workflow</div><div class="wf-s">
+        <div class="wf-r"><span class="wf-n">1</span><span class="wf-t">Audited 3 months of calendar history to identify all conflict patterns</span></div>
+        <div class="wf-r"><span class="wf-n">2</span><span class="wf-t">Set up color-coded system: Blue = Client, Green = Deep Work, Yellow = Internal, Red = Deadlines</span></div>
+        <div class="wf-r"><span class="wf-n">3</span><span class="wf-t">Integrated 3 timezone displays and built recurring weekly meeting templates</span></div>
+        <div class="wf-r"><span class="wf-n">4</span><span class="wf-t">Added 15-minute buffers between meetings and blocked 2 deep work sessions weekly</span></div>
+        <div class="wf-r"><span class="wf-n">5</span><span class="wf-t">Created a Calendly booking link with custom availability rules for external bookings</span></div>
+      </div></div>
+      <div class="res-box"><span class="res-ico">📅</span><div><div class="res-lbl">Result</div><div class="res-t">Zero scheduling conflicts for 3 consecutive months. CEO reclaimed 6+ focused hours weekly.</div></div></div>
+    </div>
+  </div>
+
+  <!-- CRM -->
+  <div class="proj-panel" id="proj-crm">
+    <div>
+      <div class="mockup">
+        <div class="mbar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mtitle">HubSpot CRM — Lead Pipeline</span></div>
+        <div class="mbody">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.65rem;">
+            <span style="font-size:.68rem;font-weight:700;color:var(--navy);">Contacts — Real Estate Leads</span>
+            <span style="font-size:.62rem;background:#e8f0fe;color:#1a73e8;padding:.13rem .42rem;border-radius:2px;font-weight:700;">48 records</span>
+          </div>
+          <div class="hub-r"><span class="hub-st s-new"></span><div style="flex:1;"><div class="hub-n">James Thornton</div><div class="hub-co">Thornton Properties, NYC</div></div><span class="hub-s" style="background:#e8f0fe;color:#1a73e8;">New Lead</span></div>
+          <div class="hub-r"><span class="hub-st s-con"></span><div style="flex:1;"><div class="hub-n">Maria Santos</div><div class="hub-co">Santos Realty Group, FL</div></div><span class="hub-s" style="background:#e6f4ea;color:#137333;">Contacted</span></div>
+          <div class="hub-r"><span class="hub-st s-fol"></span><div style="flex:1;"><div class="hub-n">Derek Williams</div><div class="hub-co">Williams Investment Co.</div></div><span class="hub-s" style="background:#fef7e0;color:#b45309;">Follow-up</span></div>
+          <div class="hub-r"><span class="hub-st s-cls"></span><div style="flex:1;"><div class="hub-n">Linda Park</div><div class="hub-co">Park & Associates, CA</div></div><span class="hub-s" style="background:#fce8e6;color:#c5221f;">Closed Won</span></div>
+          <div style="margin-top:.65rem;padding:.5rem .65rem;background:#f8f9fa;border-radius:3px;font-size:.62rem;color:var(--muted);text-align:center;">All contacts linked · Follow-up dates set · Pipeline fully tracked</div>
+        </div>
+      </div>
+    </div>
+    <div class="pd">
+      <div><p class="pcat">Lead Generation & CRM</p><h3 class="ptit">U.S. Real Estate Lead Database Built in HubSpot</h3><p class="pdesc">A real estate client had a vague list of names and no system. They needed qualified leads, full contact details, and a CRM that could track everything from first contact to close.</p></div>
+      <div class="ba">
+        <div class="bab bef"><div class="ba-lbl">✕ Before</div><div class="ba-it"><span class="ba-b"></span>Unqualified, unorganized names</div><div class="ba-it"><span class="ba-b"></span>No contact details or emails</div><div class="ba-it"><span class="ba-b"></span>No CRM or tracking system</div><div class="ba-it"><span class="ba-b"></span>Follow-ups missed constantly</div></div>
+        <div class="bab aft"><div class="ba-lbl">✓ After</div><div class="ba-it"><span class="ba-b"></span>48 qualified, verified leads</div><div class="ba-it"><span class="ba-b"></span>Full contact profiles built</div><div class="ba-it"><span class="ba-b"></span>HubSpot pipeline fully set up</div><div class="ba-it"><span class="ba-b"></span>All follow-up dates scheduled</div></div>
+      </div>
+      <div class="wf-box"><div class="wf-lbl">Step-by-step Workflow</div><div class="wf-s">
+        <div class="wf-r"><span class="wf-n">1</span><span class="wf-t">Researched 48 qualified leads based on client's target market criteria</span></div>
+        <div class="wf-r"><span class="wf-n">2</span><span class="wf-t">Gathered company names, job titles, emails, phone numbers, and LinkedIn profiles</span></div>
+        <div class="wf-r"><span class="wf-n">3</span><span class="wf-t">Organized all data in a Google Sheet for client review and sign-off</span></div>
+        <div class="wf-r"><span class="wf-n">4</span><span class="wf-t">Transferred and structured all leads into HubSpot with linked company records</span></div>
+        <div class="wf-r"><span class="wf-n">5</span><span class="wf-t">Set lead stages, follow-up dates, and priority tags by sales pipeline position</span></div>
+      </div></div>
+      <div class="res-box"><span class="res-ico">📊</span><div><div class="res-lbl">Result</div><div class="res-t">Clean 48-lead database in HubSpot. 100% of follow-ups tracked. Full pipeline visibility from day one.</div></div></div>
+    </div>
+  </div>
+
+  <!-- FILES -->
+  <div class="proj-panel" id="proj-files">
+    <div>
+      <div class="mockup">
+        <div class="mbar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mtitle">Google Drive — Folder Structure</span></div>
+        <div class="mbody">
+          <div class="ft">
+            <div class="ff">📁 Client Projects</div>
+            <div class="fsub">
+              <div class="ff" style="font-size:.67rem;">📁 2025 — Active</div>
+              <div class="fsub">
+                <div class="fi"><span class="fic">📄</span>Proposal_ClientA_v2_Final.pdf</div>
+                <div class="fi"><span class="fic">📄</span>Contract_Signed_Jun2025.pdf</div>
+                <div class="fi"><span class="fic">📊</span>Project_Tracker_Q2.xlsx</div>
+              </div>
+            </div>
+            <div class="ff" style="margin-top:.2rem;">📁 Administrative</div>
+            <div class="fsub">
+              <div class="fi"><span class="fic">📊</span>Invoices_2025_Master.xlsx</div>
+              <div class="fi"><span class="fic">📄</span>SOPs_AllProcesses.docx</div>
+            </div>
+            <div class="ff" style="margin-top:.2rem;">📁 Marketing Materials</div>
+            <div class="fsub">
+              <div class="fi"><span class="fic">🖼️</span>Brand_Kit_Final_2025.png</div>
+              <div class="fi"><span class="fic">📊</span>Content_Calendar_Q2_2025.xlsx</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pd">
+      <div><p class="pcat">File Organization</p><h3 class="ptit">Complete File Restructure for a Consulting Firm</h3><p class="pdesc">A consulting firm's documents were scattered across 3 drives with duplicate folders, inconsistent naming, and no clear ownership. Finding anything took 10+ minutes.</p></div>
+      <div class="ba">
+        <div class="bab bef"><div class="ba-lbl">✕ Before</div><div class="ba-it"><span class="ba-b"></span>Files scattered across 3 drives</div><div class="ba-it"><span class="ba-b"></span>Duplicate folders everywhere</div><div class="ba-it"><span class="ba-b"></span>Inconsistent file naming</div><div class="ba-it"><span class="ba-b"></span>10+ mins to find any document</div></div>
+        <div class="bab aft"><div class="ba-lbl">✓ After</div><div class="ba-it"><span class="ba-b"></span>One consolidated drive structure</div><div class="ba-it"><span class="ba-b"></span>Clear 3-level folder hierarchy</div><div class="ba-it"><span class="ba-b"></span>Standardized naming conventions</div><div class="ba-it"><span class="ba-b"></span>Any file found in under 60 seconds</div></div>
+      </div>
+      <div class="wf-box"><div class="wf-lbl">Step-by-step Workflow</div><div class="wf-s">
+        <div class="wf-r"><span class="wf-n">1</span><span class="wf-t">Audited all files across 3 drives and catalogued them in a master spreadsheet</span></div>
+        <div class="wf-r"><span class="wf-n">2</span><span class="wf-t">Designed a 3-level folder hierarchy: Category → Year → Subcategory</span></div>
+        <div class="wf-r"><span class="wf-n">3</span><span class="wf-t">Renamed all files using a consistent convention: Topic_Type_Date_Version</span></div>
+        <div class="wf-r"><span class="wf-n">4</span><span class="wf-t">Migrated, merged, and deleted duplicates — reducing total file count by 40%</span></div>
+        <div class="wf-r"><span class="wf-n">5</span><span class="wf-t">Set sharing permissions per folder and documented the system in a written SOP</span></div>
+      </div></div>
+      <div class="res-box"><span class="res-ico">🗂️</span><div><div class="res-lbl">Result</div><div class="res-t">File search time reduced by 80%. Team saved 3+ hours per week from day one.</div></div></div>
+    </div>
+  </div>
+
+  <!-- TRAVEL -->
+  <div class="proj-panel" id="proj-travel">
+    <div>
+      <div class="mockup">
+        <div class="mbar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mtitle">Executive Travel Itinerary</span></div>
+        <div class="mbody">
+          <div style="font-size:.65rem;font-weight:700;color:var(--navy);margin-bottom:.65rem;letter-spacing:.04em;text-transform:uppercase;">Multi-City: Singapore → Tokyo → Manila</div>
+          <div class="tv-r"><span class="tv-ico">✈️</span><div class="tv-info"><div class="tv-mn">SQ637 — Singapore → Tokyo (NRT)</div><div class="tv-sb">June 10 · Economy+ · Seat 14A · Confirmed</div></div><span class="tv-t">08:45</span></div>
+          <div class="tv-r hotel"><span class="tv-ico">🏨</span><div class="tv-info"><div class="tv-mn">Hotel Gracery Shinjuku, Tokyo</div><div class="tv-sb">June 10–13 · 3 nights · Breakfast included</div></div><span class="tv-t">Check-in 3PM</span></div>
+          <div class="tv-r car"><span class="tv-ico">🚗</span><div class="tv-info"><div class="tv-mn">Private Transfer — NRT to Hotel</div><div class="tv-sb">Driver: Tanaka-san · Contact saved</div></div><span class="tv-t">Arranged</span></div>
+          <div class="tv-r"><span class="tv-ico">✈️</span><div class="tv-info"><div class="tv-mn">PR735 — Tokyo → Manila (MNL)</div><div class="tv-sb">June 13 · Business Class · Seat 3C</div></div><span class="tv-t">17:20</span></div>
+          <div style="margin-top:.6rem;padding:.45rem .65rem;background:#f0fff4;border-radius:3px;font-size:.62rem;color:#276749;font-weight:600;">✓ Backup flights identified · Budget tracked · Emergency contacts listed</div>
+        </div>
+      </div>
+    </div>
+    <div class="pd">
+      <div><p class="pcat">Travel Planning</p><h3 class="ptit">Multi-City Executive Business Trip — End-to-End</h3><p class="pdesc">A CEO needed a 3-city business trip planned — flights, hotels, ground transport, budget, and backup options across Singapore, Tokyo, and Manila.</p></div>
+      <div class="ba">
+        <div class="bab bef"><div class="ba-lbl">✕ Before</div><div class="ba-it"><span class="ba-b"></span>Nothing booked, no structure</div><div class="ba-it"><span class="ba-b"></span>3 cities, no coordination</div><div class="ba-it"><span class="ba-b"></span>No budget tracking</div><div class="ba-it"><span class="ba-b"></span>No contingency plan</div></div>
+        <div class="bab aft"><div class="ba-lbl">✓ After</div><div class="ba-it"><span class="ba-b"></span>All flights and hotels confirmed</div><div class="ba-it"><span class="ba-b"></span>Hour-by-hour itinerary built</div><div class="ba-it"><span class="ba-b"></span>Budget tracker with actuals</div><div class="ba-it"><span class="ba-b"></span>Backup flights and contacts ready</div></div>
+      </div>
+      <div class="wf-box"><div class="wf-lbl">Step-by-step Workflow</div><div class="wf-s">
+        <div class="wf-r"><span class="wf-n">1</span><span class="wf-t">Gathered trip requirements: dates, preferences, budget, and meeting purposes per city</span></div>
+        <div class="wf-r"><span class="wf-n">2</span><span class="wf-t">Researched and compared flights across 3 routes — presented top 3 options per leg</span></div>
+        <div class="wf-r"><span class="wf-n">3</span><span class="wf-t">Booked hotels near meeting venues and arranged all airport transfers per city</span></div>
+        <div class="wf-r"><span class="wf-n">4</span><span class="wf-t">Built a complete day-by-day itinerary with meeting times, transport details, and meals</span></div>
+        <div class="wf-r"><span class="wf-n">5</span><span class="wf-t">Created a budget tracker and identified backup flights in case of schedule changes</span></div>
+      </div></div>
+      <div class="res-box"><span class="res-ico">✈️</span><div><div class="res-lbl">Result</div><div class="res-t">Smooth 10-day trip across 3 cities. Zero delays, zero missed meetings, delivered under budget.</div></div></div>
+    </div>
+  </div>
+
+  <!-- PROJECT MANAGEMENT -->
+  <div class="proj-panel" id="proj-pm">
+    <div>
+      <div class="mockup">
+        <div class="mbar"><span class="mdot r"></span><span class="mdot y"></span><span class="mdot g"></span><span class="mtitle">Trello — Product Launch Board</span></div>
+        <div class="mbody">
+          <div class="tl-w">
+            <div class="tl-col">
+              <div class="tl-ch">To Do</div>
+              <div class="tl-c"><div class="tl-tag tg-b"></div>Write product descriptions</div>
+              <div class="tl-c"><div class="tl-tag tg-o"></div>Design launch graphics</div>
+            </div>
+            <div class="tl-col">
+              <div class="tl-ch">In Progress</div>
+              <div class="tl-c"><div class="tl-tag tg-g"></div>Email campaign draft</div>
+              <div class="tl-c"><div class="tl-tag tg-b"></div>Website copy review</div>
+              <div class="tl-c"><div class="tl-tag tg-o"></div>Social media schedule</div>
+            </div>
+            <div class="tl-col">
+              <div class="tl-ch">Done</div>
+              <div class="tl-c"><div class="tl-tag tg-g"></div>Product photography</div>
+              <div class="tl-c"><div class="tl-tag tg-g"></div>Supplier confirmation</div>
+              <div class="tl-c"><div class="tl-tag tg-g"></div>Launch date finalized</div>
+            </div>
+          </div>
+          <div style="margin-top:.65rem;padding:.45rem .65rem;background:#e8f0fe;border-radius:3px;font-size:.62rem;color:#1a73e8;font-weight:700;">Launch in 5 days · 3 tasks remaining · Team of 4 aligned</div>
+        </div>
+      </div>
+    </div>
+    <div class="pd">
+      <div><p class="pcat">Project Management</p><h3 class="ptit">Product Launch Coordination — E-commerce Brand</h3><p class="pdesc">An e-commerce brand was preparing a major product launch with a 4-person team and a 3-week timeline but no project management system in place.</p></div>
+      <div class="ba">
+        <div class="bab bef"><div class="ba-lbl">✕ Before</div><div class="ba-it"><span class="ba-b"></span>Tasks communicated via WhatsApp</div><div class="ba-it"><span class="ba-b"></span>No deadlines or milestones</div><div class="ba-it"><span class="ba-b"></span>No one knew who owned what</div><div class="ba-it"><span class="ba-b"></span>Launch date at serious risk</div></div>
+        <div class="bab aft"><div class="ba-lbl">✓ After</div><div class="ba-it"><span class="ba-b"></span>Full Trello board with 3 columns</div><div class="ba-it"><span class="ba-b"></span>Each task assigned with due dates</div><div class="ba-it"><span class="ba-b"></span>Daily standups and check-ins</div><div class="ba-it"><span class="ba-b"></span>Launch delivered 5 days early</div></div>
+      </div>
+      <div class="wf-box"><div class="wf-lbl">Step-by-step Workflow</div><div class="wf-s">
+        <div class="wf-r"><span class="wf-n">1</span><span class="wf-t">Mapped every task needed for launch across design, copy, logistics, and marketing</span></div>
+        <div class="wf-r"><span class="wf-n">2</span><span class="wf-t">Built a Trello board with To Do / In Progress / Done columns and assigned each card</span></div>
+        <div class="wf-r"><span class="wf-n">3</span><span class="wf-t">Set due dates and sent daily check-in messages to each of the 4 team members</span></div>
+        <div class="wf-r"><span class="wf-n">4</span><span class="wf-t">Flagged blockers early and reassigned tasks to prevent delays and bottlenecks</span></div>
+        <div class="wf-r"><span class="wf-n">5</span><span class="wf-t">Delivered a post-launch summary with timeline, wins, and lessons learned</span></div>
+      </div></div>
+      <div class="res-box"><span class="res-ico">🚀</span><div><div class="res-lbl">Result</div><div class="res-t">Product launched 5 days ahead of schedule. All 4 team members fully aligned throughout.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tools-s" id="tools">
+  <p class="sec-label reveal">Tech Stack</p>
+  <h2 class="sec-title reveal">Tools I Use</h2>
+  <div class="tools-layout reveal">
+    <div class="tnav">
+      <div class="tni active" onclick="showTools('comm',this)">Communication <span class="arr">→</span></div>
+      <div class="tni" onclick="showTools('sched',this)">Scheduling <span class="arr">→</span></div>
+      <div class="tni" onclick="showTools('pm',this)">Project Management <span class="arr">→</span></div>
+      <div class="tni" onclick="showTools('files',this)">Files & Docs <span class="arr">→</span></div>
+      <div class="tni" onclick="showTools('crm',this)">CRM & Lead Gen <span class="arr">→</span></div>
+      <div class="tni" onclick="showTools('design',this)">Design & Travel <span class="arr">→</span></div>
+    </div>
+    <div>
+      <div class="tpanel active" id="tools-comm"><div class="tptit">Communication & Email</div><p class="tpdesc">Managing all client and customer communication across the platforms your business already uses — professionally and without delay.</p><div class="tc-grid"><div class="tc"><div class="tc-name">Gmail</div><div class="tc-use">Inbox management, labels, templates, filters</div></div><div class="tc"><div class="tc-name">Microsoft Outlook</div><div class="tc-use">Email management and calendar integration</div></div><div class="tc"><div class="tc-name">Slack</div><div class="tc-use">Team communication and channel management</div></div><div class="tc"><div class="tc-name">Zoom</div><div class="tc-use">Video meetings, recordings, scheduling</div></div><div class="tc"><div class="tc-name">Microsoft Teams</div><div class="tc-use">Team collaboration and file sharing</div></div></div></div>
+      <div class="tpanel" id="tools-sched"><div class="tptit">Scheduling & Calendar</div><p class="tpdesc">Building structured, conflict-free calendar systems across multiple timezones — so your time is always protected and purposeful.</p><div class="tc-grid"><div class="tc"><div class="tc-name">Google Calendar</div><div class="tc-use">Calendar management and event coordination</div></div><div class="tc"><div class="tc-name">Calendly</div><div class="tc-use">Automated booking links with custom rules</div></div><div class="tc"><div class="tc-name">Outlook Calendar</div><div class="tc-use">Enterprise scheduling and meeting management</div></div></div></div>
+      <div class="tpanel" id="tools-pm"><div class="tptit">Project Management</div><p class="tpdesc">Setting up and managing workflows that keep your team aligned, your tasks visible, and your projects consistently on track.</p><div class="tc-grid"><div class="tc"><div class="tc-name">Trello</div><div class="tc-use">Kanban boards, card assignment, progress tracking</div></div><div class="tc"><div class="tc-name">Asana</div><div class="tc-use">Task management, milestones, team coordination</div></div><div class="tc"><div class="tc-name">Notion</div><div class="tc-use">SOPs, wikis, and team knowledge bases</div></div></div></div>
+      <div class="tpanel" id="tools-files"><div class="tptit">Files & Documents</div><p class="tpdesc">Creating logical, searchable file structures that make your documents easy to find, maintain, and share with your team.</p><div class="tc-grid"><div class="tc"><div class="tc-name">Google Drive</div><div class="tc-use">File organization, folder structure, sharing</div></div><div class="tc"><div class="tc-name">Google Docs & Sheets</div><div class="tc-use">Document creation, reports, spreadsheets</div></div><div class="tc"><div class="tc-name">Microsoft Excel</div><div class="tc-use">Data management and reporting</div></div><div class="tc"><div class="tc-name">Dropbox</div><div class="tc-use">Cloud storage and team file access</div></div><div class="tc"><div class="tc-name">OneDrive</div><div class="tc-use">Microsoft 365 cloud file management</div></div></div></div>
+      <div class="tpanel" id="tools-crm"><div class="tptit">CRM & Lead Generation</div><p class="tpdesc">Researching, organizing, and managing your sales pipeline so every lead is tracked and no opportunity falls through the cracks.</p><div class="tc-grid"><div class="tc"><div class="tc-name">HubSpot</div><div class="tc-use">CRM setup, lead management, pipeline tracking</div></div><div class="tc"><div class="tc-name">Google Sheets</div><div class="tc-use">Lead databases, tracking, outreach logs</div></div><div class="tc"><div class="tc-name">LinkedIn</div><div class="tc-use">Lead research and contact sourcing</div></div></div></div>
+      <div class="tpanel" id="tools-design"><div class="tptit">Design & Travel</div><p class="tpdesc">From branded graphics to complete travel itineraries — handling the details that make your business look sharp and your trips run smoothly.</p><div class="tc-grid"><div class="tc"><div class="tc-name">Canva</div><div class="tc-use">Branded graphics, presentations, social posts</div></div><div class="tc"><div class="tc-name">Booking.com</div><div class="tc-use">Hotel research and reservations</div></div><div class="tc"><div class="tc-name">Agoda</div><div class="tc-use">Asia-Pacific travel bookings</div></div><div class="tc"><div class="tc-name">Google Maps</div><div class="tc-use">Route planning and location coordination</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="testi" id="testimonials">
+  <p class="sec-label reveal">Client Feedback</p>
+  <h2 class="sec-title reveal">What Clients Say</h2>
+  <div class="testi-grid">
+    <div class="tcard reveal d1"><div class="tstars">★★★★★</div><p class="tquote">"Nikkie didn't just organize my inbox — she built a system I actually understand and can maintain. My mornings went from stressful to completely smooth within two weeks."</p><div class="tdivider"></div><div class="tauthor"><div class="tav">JM</div><div><div class="tname">Jamie M.</div><div class="trole">Executive Coach · USA</div></div></div></div>
+    <div class="tcard reveal d2"><div class="tstars">★★★★★</div><p class="tquote">"Our product launch was the smoothest we had ever run. Nikkie tracked every task, followed up with the team, and kept us on schedule when things got complicated. Irreplaceable."</p><div class="tdivider"></div><div class="tauthor"><div class="tav">SR</div><div><div class="tname">Sofia R.</div><div class="trole">E-commerce Founder · UK</div></div></div></div>
+    <div class="tcard reveal d3"><div class="tstars">★★★★★</div><p class="tquote">"I handed Nikkie a complete mess of scattered files and a calendar full of conflicts. Two weeks later, everything was clean, structured, and easy to navigate. Hired her permanently."</p><div class="tdivider"></div><div class="tauthor"><div class="tav">KL</div><div><div class="tname">Kira L.</div><div class="trole">Business Consultant · Australia</div></div></div></div>
+  </div>
+</section>
+
+<section class="cta" id="cta">
+  <div class="cta-bg">Let's Work</div>
+  <div class="cta-inner reveal">
+    <p class="sec-label">Get in Touch</p>
+    <h2>Ready to Reclaim<br/>Your Time and <em>Focus?</em></h2>
+    <p>Whether you need part-time support or a full-time virtual partner, I'm ready to step in, get organized, and help your business run at its best.</p>
+    <div class="cta-btns">
+      <a href="https://calendly.com/nfnikkiefont/new-meeting-1" target="_blank" class="btn-primary">
+    Book a Free Discovery Call
+</a>
+
+<a href="mailto:nfnikkiefont@gmail.com" class="btn-outline">
+    Send a Message
+</a>
+    </div>
+    <div class="cta-meta">
+      <div class="cmi">📧 <span>nfnikkiefont@gmail.com</span></div>
+      <div class="cmi">⏱ Response <span>within 24 hours</span></div>
+      <div class="cmi">🌏 Available <span>across timezones</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="flogo">Nikkie<b>.VA</b></span>
+  <div class="flinks"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Work</a><a href="#tools">Tools</a><a href="#cta">Contact</a></div>
+  <p>© 2025 Nikkie Fontanilla · General Virtual Assistant</p>
+</footer>
+
+<script>
+const revs=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('up');io.unobserve(x.target);}});},{threshold:0.07});
+revs.forEach(el=>io.observe(el));
+function showProj(id,btn){document.querySelectorAll('.proj-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.ptab').forEach(b=>b.classList.remove('active'));document.getElementById('proj-'+id).classList.add('active');btn.classList.add('active');}
+function showTools(id,item){document.querySelectorAll('.tpanel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tni').forEach(i=>i.classList.remove('active'));document.getElementById('tools-'+id).classList.add('active');item.classList.add('active');}
+</script>
+</body>
+</html>
